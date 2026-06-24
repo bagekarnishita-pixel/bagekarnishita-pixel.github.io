@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nishita Bagekar — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0D7377;
+    --teal-light: #14A085;
+    --teal-glow: #0D737722;
+    --dark: #0A0F1E;
+    --dark2: #111827;
+    --dark3: #1F2937;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --accent: #00F5D4;
+    --accent2: #7C3AED;
+    --white: #ffffff;
+    --card-bg: #111827;
+    --border: #1E293B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration: none;
+    font-size: 0.875rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 6rem 2.5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 60% 60% at 70% 50%, #0D737318 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, #7C3AED0F 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.03;
+    background-image: linear-gradient(var(--teal) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--teal) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--teal-glow); border: 1px solid var(--teal);
+    color: var(--accent); padding: 0.375rem 0.875rem;
+    border-radius: 999px; font-size: 0.8rem; font-weight: 500;
+    margin-bottom: 1.5rem;
+    font-family: 'Space Mono', monospace;
+  }
+  .hero-tag::before { content: '▸'; font-size: 0.7rem; }
+  h1.hero-name {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-title {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--text-muted); font-weight: 400;
+    margin-bottom: 1.5rem; line-height: 1.6;
+  }
+  .hero-title strong { color: var(--teal-light); font-weight: 600; }
+  .hero-desc {
+    font-size: 1rem; color: var(--text-muted);
+    max-width: 580px; line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+  }
+  .stat { text-align: left; }
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem; font-weight: 700; color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: white;
+    padding: 0.75rem 1.75rem; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    transition: all 0.2s; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    padding: 0.75rem 1.75rem; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    border: 1px solid var(--border); transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem; color: var(--accent);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .section-sub {
+    color: var(--text-muted); font-size: 1rem;
+    margin-bottom: 3rem; max-width: 520px; line-height: 1.6;
+  }
+
+  /* ── COMPANIES STRIP ── */
+  .companies {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2.5rem;
+    text-align: center;
+  }
+  .companies-label {
+    font-size: 0.75rem; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    font-family: 'Space Mono', monospace;
+  }
+  .companies-list {
+    display: flex; gap: 2rem; justify-content: center;
+    flex-wrap: wrap; align-items: center;
+  }
+  .company-badge {
+    font-size: 0.8rem; font-weight: 600;
+    color: var(--text-muted); letter-spacing: 0.05em;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--border); border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .company-badge:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.75rem;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--accent));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .project-card:hover { border-color: var(--teal); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(13,115,119,0.15); }
+  .project-card:hover::before { opacity: 1; }
+  .project-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem; margin-bottom: 1.25rem;
+  }
+  .project-title {
+    font-size: 1.05rem; font-weight: 700;
+    margin-bottom: 0.5rem; color: var(--white);
+  }
+  .project-desc {
+    font-size: 0.875rem; color: var(--text-muted);
+    line-height: 1.65; margin-bottom: 1.25rem;
+  }
+  .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .project-tag {
+    font-size: 0.7rem; font-weight: 600;
+    padding: 0.25rem 0.625rem; border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+  }
+  .tag-teal { background: #0D737322; color: var(--accent); border: 1px solid #0D737344; }
+  .tag-purple { background: #7C3AED22; color: #A78BFA; border: 1px solid #7C3AED44; }
+  .tag-orange { background: #EA580C22; color: #FB923C; border: 1px solid #EA580C44; }
+  .project-link {
+    font-size: 0.8rem; color: var(--accent); text-decoration: none;
+    font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 0.6rem; }
+  .hackathon-badge {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    background: #F59E0B22; border: 1px solid #F59E0B44;
+    color: #FCD34D; font-size: 0.7rem; font-weight: 600;
+    padding: 0.2rem 0.6rem; border-radius: 4px;
+    margin-bottom: 0.75rem; font-family: 'Space Mono', monospace;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+  .skill-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem; transition: border-color 0.2s;
+  }
+  .skill-card:hover { border-color: var(--teal); }
+  .skill-category {
+    font-size: 0.75rem; color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-pill {
+    background: var(--dark3); color: var(--text-muted);
+    font-size: 0.78rem; padding: 0.3rem 0.7rem;
+    border-radius: 6px; border: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .cert-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: all 0.2s;
+  }
+  .cert-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .cert-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .cert-info { flex: 1; }
+  .cert-name { font-size: 0.875rem; font-weight: 600; color: var(--white); margin-bottom: 0.25rem; }
+  .cert-org { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+  .cert-date { font-size: 0.7rem; color: var(--accent); font-family: 'Space Mono', monospace; }
+
+  /* ── HACKATHONS ── */
+  .hackathons-list { display: flex; flex-direction: column; gap: 1rem; }
+  .hackathon-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.75rem; transition: all 0.2s;
+  }
+  .hackathon-card:hover { border-color: var(--teal); }
+  .hackathon-name { font-size: 0.95rem; font-weight: 600; color: var(--white); }
+  .hackathon-org { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; }
+  .hackathon-date {
+    font-size: 0.75rem; color: var(--accent);
+    font-family: 'Space Mono', monospace; white-space: nowrap;
+  }
+  .national-tag {
+    background: #F59E0B22; border: 1px solid #F59E0B55;
+    color: #FCD34D; font-size: 0.68rem; font-weight: 700;
+    padding: 0.2rem 0.6rem; border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    padding: 5rem 2.5rem;
+    text-align: center;
+  }
+  .contact-inner { max-width: 560px; margin: 0 auto; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.5rem; border-radius: 8px;
+    font-size: 0.875rem; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--border); color: var(--text);
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); border-top: 1px solid var(--border);
+    padding: 1.5rem 2.5rem; text-align: center;
+    font-size: 0.8rem; color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; }
+    .hero { padding: 5rem 1.25rem 3rem; }
+    section { padding: 3.5rem 1.25rem; }
+    .hero-stats { gap: 1.5rem; }
+    .companies { padding: 1.5rem 1.25rem; }
+    .contact-section { padding: 3.5rem 1.25rem; }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: all 0.55s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">NB.dev</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="max-width:100%; padding-top:6rem;">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">BCA Cybersecurity · CGPA 9.11 · Open to Internships</div>
+    <h1 class="hero-name">Nishita<br><span>Bagekar</span></h1>
+    <p class="hero-title">
+      <strong>AI & ML Developer</strong> · Cybersecurity Student · Full-Stack Builder
+    </p>
+    <p class="hero-desc">
+      2nd-year BCA student building real-world AI, ML, and full-stack solutions.
+      Certified by NVIDIA, AWS, IBM, Deloitte, Mastercard, Tata & HP.
+      National-level hackathon participant from Nagpur, India.
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Projects</div></div>
+      <div class="stat"><div class="stat-num">22+</div><div class="stat-label">Credentials</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Global Brands</div></div>
+      <div class="stat"><div class="stat-num">9.11</div><div class="stat-label">CGPA</div></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects ↓</a>
+      <a href="https://github.com/bagekarnishita-pixel" target="_blank" class="btn-outline">GitHub →</a>
+      <a href="https://linkedin.com/in/nishitabagekar" target="_blank" class="btn-outline">LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANIES STRIP -->
+<div class="companies">
+  <div class="companies-label">Certified by Global Tech Leaders</div>
+  <div class="companies-list">
+    <span class="company-badge">NVIDIA</span>
+    <span class="company-badge">Amazon AWS</span>
+    <span class="company-badge">IBM</span>
+    <span class="company-badge">Deloitte</span>
+    <span class="company-badge">Mastercard</span>
+    <span class="company-badge">Tata</span>
+    <span class="company-badge">HP Foundation</span>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="section-label">// what I've built</div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">Real-world applications spanning AI, machine learning, and full-stack development.</p>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="hackathon-badge">🏆 National Hackathon · NIT Nagpur</div>
+      <div class="project-icon" style="background:#0D737322;">🤖</div>
+      <div class="project-title">AI-Powered Personalized Tutor</div>
+      <p class="project-desc">Real-time adaptive tutoring platform using Python and Groq API delivering personalised learning across 3+ subject domains. Built modular backend for multi-learner prompt management.</p>
+      <div class="project-tags">
+        <span class="project-tag tag-teal">Python</span>
+        <span class="project-tag tag-teal">Groq API</span>
+        <span class="project-tag tag-purple">Generative AI</span>
+        <span class="project-tag tag-teal">Backend</span>
+      </div>
+      <a href="https://github.com/bagekarnishita-pixel/ai-powered-tutor" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon" style="background:#7C3AED22;">🏥</div>
+      <div class="project-title">Hospital Bed Allocation System</div>
+      <p class="project-desc">Full-stack system automating emergency bed allocation across a hospital network. Real-time dashboard tracking bed availability across departments in high-pressure environments.</p>
+      <div class="project-tags">
+        <span class="project-tag tag-orange">PHP</span>
+        <span class="project-tag tag-orange">MySQL</span>
+        <span class="project-tag tag-teal">JavaScript</span>
+        <span class="project-tag tag-teal">Full-Stack</span>
+      </div>
+      <a href="https://github.com/bagekarnishita-pixel/hospital-bed-system" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon" style="background:#0D737322;">🧠</div>
+      <div class="project-title">Face Recognition using PCA + ANN</div>
+      <p class="project-desc">Face recognition engine built from mathematical first principles — full Eigenfaces pipeline, surrogate covariance matrix, eigen decomposition, and MLP neural network. 450 images, 134-iteration convergence.</p>
+      <div class="project-tags">
+        <span class="project-tag tag-teal">Python</span>
+        <span class="project-tag tag-teal">OpenCV</span>
+        <span class="project-tag tag-purple">Machine Learning</span>
+        <span class="project-tag tag-teal">NumPy</span>
+      </div>
+      <a href="https://github.com/bagekarnishita-pixel/face-recognition-system" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon" style="background:#EA580C22;">🍽️</div>
+      <div class="project-title">Restaurant Order Management System</div>
+      <p class="project-desc">Full-stack restaurant order management — Orderly.io. Real-time table orders, kitchen dashboard, payment tracking, menu management and admin panel. MVC architecture with Node.js and MySQL.</p>
+      <div class="project-tags">
+        <span class="project-tag tag-orange">Node.js</span>
+        <span class="project-tag tag-orange">Express</span>
+        <span class="project-tag tag-teal">MySQL</span>
+        <span class="project-tag tag-teal">JavaScript</span>
+      </div>
+      <a href="https://github.com/bagekarnishita-pixel/Order-management-system-" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--dark2); max-width:100%; padding-left:2.5rem; padding-right:2.5rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal">
+      <div class="section-label">// what I work with</div>
+      <h2 class="section-title">Skills</h2>
+      <p class="section-sub">Technologies and tools I've used across real projects and certifications.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-category">AI & Machine Learning</div>
+        <div class="skill-list">
+          <span class="skill-pill">Python</span><span class="skill-pill">ML</span>
+          <span class="skill-pill">Neural Networks</span><span class="skill-pill">PCA</span>
+          <span class="skill-pill">OpenCV</span><span class="skill-pill">scikit-learn</span>
+          <span class="skill-pill">NumPy</span><span class="skill-pill">Groq API</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-category">Cloud & GenAI</div>
+        <div class="skill-list">
+          <span class="skill-pill">AWS</span><span class="skill-pill">Generative AI</span>
+          <span class="skill-pill">Elastic Beanstalk</span>
+          <span class="skill-pill">NVIDIA Jetson</span>
+          <span class="skill-pill">IAM</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-category">Cybersecurity</div>
+        <div class="skill-list">
+          <span class="skill-pill">Network Security</span>
+          <span class="skill-pill">IAM</span>
+          <span class="skill-pill">Phishing Simulation</span>
+          <span class="skill-pill">Threat Analysis</span>
+          <span class="skill-pill">Web Log Analysis</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-category">Web Development</div>
+        <div class="skill-list">
+          <span class="skill-pill">HTML</span><span class="skill-pill">CSS</span>
+          <span class="skill-pill">JavaScript</span><span class="skill-pill">PHP</span>
+          <span class="skill-pill">Node.js</span><span class="skill-pill">MySQL</span>
+          <span class="skill-pill">RDBMS</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-category">Languages</div>
+        <div class="skill-list">
+          <span class="skill-pill">Python</span><span class="skill-pill">Java</span>
+          <span class="skill-pill">C</span><span class="skill-pill">C++</span>
+          <span class="skill-pill">JavaScript</span><span class="skill-pill">PHP</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-category">Tools & Analytics</div>
+        <div class="skill-list">
+          <span class="skill-pill">Power BI</span><span class="skill-pill">Excel</span>
+          <span class="skill-pill">Canva</span><span class="skill-pill">Git</span>
+          <span class="skill-pill">GitHub</span><span class="skill-pill">Google Colab</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="reveal">
+    <div class="section-label">// verified credentials</div>
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-sub">22+ credentials from 7 global Fortune 500 companies.</p>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#22C55E22;">🟢</div><div class="cert-info"><div class="cert-name">Getting Started with AI on Jetson Nano</div><div class="cert-org">NVIDIA — Certificate of Competency</div><div class="cert-date">Jun 2026</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#F97316 22;">🟠</div><div class="cert-info"><div class="cert-name">AWS Generative AI Developer (AIP-C01)</div><div class="cert-org">Amazon Web Services — Official</div><div class="cert-date">Jun 2026</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#F9731622;">🟠</div><div class="cert-info"><div class="cert-name">AWS Cloud Practitioner Essentials</div><div class="cert-org">Amazon Web Services — Official</div><div class="cert-date">Jun 2026</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#3B82F622;">🔵</div><div class="cert-info"><div class="cert-name">Exploring Artificial Intelligence</div><div class="cert-org">IBM SkillsBuild</div><div class="cert-date">Jun 2026</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#EF444422;">🔴</div><div class="cert-info"><div class="cert-name">Cybersecurity Job Simulation</div><div class="cert-org">Mastercard / Forage</div><div class="cert-date">Jun 2026</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#1E293B;">⚫</div><div class="cert-info"><div class="cert-name">Cyber Job Simulation</div><div class="cert-org">Deloitte / Forage</div><div class="cert-date">Aug 2025</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#3B82F622;">🔵</div><div class="cert-info"><div class="cert-name">Cybersecurity Analyst Job Simulation</div><div class="cert-org">Tata / Forage</div><div class="cert-date">Aug 2025</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#F9731622;">🟠</div><div class="cert-info"><div class="cert-name">Solutions Architecture Job Simulation</div><div class="cert-org">AWS / Forage</div><div class="cert-date">Aug 2025</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#3B82F622;">🔵</div><div class="cert-info"><div class="cert-name">Data Science & Analytics</div><div class="cert-org">HP LIFE / HP Foundation</div><div class="cert-date">Aug 2025</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#3B82F622;">🔵</div><div class="cert-info"><div class="cert-name">Introduction to Cybersecurity Awareness</div><div class="cert-org">HP LIFE / HP Foundation</div><div class="cert-date">Aug 2025</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#3B82F622;">🔵</div><div class="cert-info"><div class="cert-name">AI for Beginners</div><div class="cert-org">HP LIFE / HP Foundation</div><div class="cert-date">Aug 2025</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#7C3AED22;">🟣</div><div class="cert-info"><div class="cert-name">Machine Learning — Level 1</div><div class="cert-org">iStudio</div><div class="cert-date">Jun 2026</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#7C3AED22;">🟣</div><div class="cert-info"><div class="cert-name">Python Programming — Level 1</div><div class="cert-org">iStudio</div><div class="cert-date">Jun 2026</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#7C3AED22;">🟣</div><div class="cert-info"><div class="cert-name">Tech Mahindra IINET Billing — Level 1</div><div class="cert-org">iStudio</div><div class="cert-date">Jun 2026</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon" style="background:#1E293B;">⚪</div><div class="cert-info"><div class="cert-name">Mobile UI & UX Design for Beginners</div><div class="cert-org">MindLuster</div><div class="cert-date">Aug 2025</div></div></div>
+  </div>
+</section>
+
+<!-- HACKATHONS -->
+<section id="hackathons" style="background:var(--dark2); max-width:100%; padding-left:2.5rem; padding-right:2.5rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal">
+      <div class="section-label">// competitions</div>
+      <h2 class="section-title">Hackathons</h2>
+      <p class="section-sub">4 competitions including a national-level event at NIT Nagpur.</p>
+    </div>
+    <div class="hackathons-list">
+      <div class="hackathon-card reveal">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.25rem;">
+            <div class="hackathon-name">Rising India Hackathon 1.0</div>
+            <span class="national-tag">NATIONAL LEVEL</span>
+          </div>
+          <div class="hackathon-org">Nagpur Institute of Technology (NIT Nagpur) · Team Apex · Recognised for exceptional innovation</div>
+        </div>
+        <div class="hackathon-date">Apr 21–22, 2026</div>
+      </div>
+      <div class="hackathon-card reveal">
+        <div>
+          <div class="hackathon-name">Prototype 3.0 Hackathon</div>
+          <div class="hackathon-org">GH Raisoni College · IEEE Student Branch × Nagpur NEXT × NEM · 8-hour AI sprint</div>
+        </div>
+        <div class="hackathon-date">Apr 7, 2026</div>
+      </div>
+      <div class="hackathon-card reveal">
+        <div>
+          <div class="hackathon-name">Datathon — AI GenX Club</div>
+          <div class="hackathon-org">GH Raisoni Skill Tech University · Data Science competition</div>
+        </div>
+        <div class="hackathon-date">Feb 2026</div>
+      </div>
+      <div class="hackathon-card reveal">
+        <div>
+          <div class="hackathon-name">Techtonix Hackathon (Ideathon)</div>
+          <div class="hackathon-org">Government Polytechnic Nagpur · Dept. of Computer Engineering</div>
+        </div>
+        <div class="hackathon-date">2025–26</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section">
+  <div class="contact-inner reveal">
+    <div class="section-label" style="text-align:center;">// get in touch</div>
+    <h2 class="section-title" style="text-align:center;">Let's Connect</h2>
+    <p style="color:var(--text-muted); margin-top:0.75rem; line-height:1.7;">
+      I'm actively looking for internship opportunities in Cybersecurity, AI/ML, and Software Development. Feel free to reach out!
+    </p>
+    <div class="contact-links">
+      <a href="mailto:bagekarnishita@gmail.com" class="contact-link">✉ Email Me</a>
+      <a href="https://linkedin.com/in/nishitabagekar" target="_blank" class="contact-link">💼 LinkedIn</a>
+      <a href="https://github.com/bagekarnishita-pixel" target="_blank" class="contact-link">💻 GitHub</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Built by Nishita Bagekar · BCA Cybersecurity · GH Raisoni Skill Tech University, Nagpur
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
